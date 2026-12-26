@@ -1,0 +1,197 @@
+/* Central: tokens e componentes. Identidade de folhinha de parede. */
+@import url('./fonts/fonts.css');
+
+:root {
+  color-scheme: light;
+  --paper: #EEF0EC; --sheet: #FFFFFF; --sheet-2: #F6F7F4;
+  --ink: #15181C; --ink-2: #454D56; --muted: #6B737D;
+  --line: #D6D9D3; --line-2: #E4E6E1;
+  --pen: #2340C8; --pen-soft: #E2E7FA;
+  --marker: #F6D924; --hl: rgba(246, 217, 36, .72);
+  --domingo: #C3302A; --danger: #B8322A; --ok: #1F7A4C; --ok-soft: #DFF0E6;
+  --bind: #1C2027;
+  --claude: #D97757; /* o laranja do Claude; na paleta P&B vira a tinta (1.52.1) */
+
+  /* barra lateral */
+  --nav-hover: #F3F4F1; --nav-active: #ECEEEA;
+
+  /* faixa da folhinha (pílula): igual nos dois temas */
+  --strip: #1C2027; --strip-ink: #E8EBEE; --strip-muted: #9AA3AD;
+
+  --cat-pessoal: #2F5BD8; --cat-faculdade: #0B8584; --cat-provas: #C02A4A;
+  --cat-tcc: #94602A; --cat-estagio: #7B4AD0; --cat-saude: #2E8B47;
+  --cat-financas: #B7860B; --cat-casa: #C2457A; --cat-lazer: #D2691E;
+
+  --font-display: 'Big Shoulders Display', 'Bahnschrift Condensed', 'Arial Narrow', sans-serif;
+  --font-text: 'Onest', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Mono', Consolas, monospace;
+
+  --radius: 12px; --radius-sm: 8px;
+  --shadow: 0 10px 30px rgba(17, 20, 24, .22), 0 2px 6px rgba(17, 20, 24, .12);
+  --dur: 180ms;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #0F1114; --sheet: #171A1F; --sheet-2: #1C2026;
+    --ink: #E8EBEE; --ink-2: #B9C0C8; --muted: #8B939D;
+    --line: #2B3038; --line-2: #22262D;
+    --pen: #8FA3FF; --pen-soft: #20284A;
+    --marker: #E6CB2A; --hl: rgba(230, 203, 42, .32);
+    --domingo: #FF7468; --danger: #FF7B6E; --ok: #4FC786; --ok-soft: #14301F;
+    --bind: #2C323B;
+    --nav-hover: #1E2228; --nav-active: #252A31;
+
+    --cat-pessoal: #7D9BF2; --cat-faculdade: #3CC4C2; --cat-provas: #F27A92;
+    --cat-tcc: #D3A26B; --cat-estagio: #B391F2; --cat-saude: #6BCB84;
+    --cat-financas: #E6BF4A; --cat-casa: #F08CB6; --cat-lazer: #F4A15E;
+    --shadow: 0 12px 34px rgba(0, 0, 0, .55), 0 2px 8px rgba(0, 0, 0, .4);
+  }
+}
+
+/* Paletas de cor (1.19.0, pedido do Lucas: "mais temas de cor"). config palette -> <html data-palette>.
+   Cada uma tem os passos do claro e do escuro (o escuro vem depois e com a mesma especificidade, então vence
+   no modo escuro). Tinta, avisos e categorias continuam os da folhinha (contraste já conferido). */
+:root[data-palette="oceano"] { --paper: #E6EFF1; --sheet: #FFFFFF; --sheet-2: #F2F8F9; --line: #C9DADF; --line-2: #DCE8EB; --nav-hover: #EDF5F7; --nav-active: #E0EDF0; --pen: #0B6A86; --pen-soft: #DCEFF5; --marker: #FF8A5B; --hl: rgba(255, 138, 91, .45); --bind: #0E2A33; --strip: #0E2A33; --strip-ink: #E4F1F4; --strip-muted: #8FB0B9; }
+:root[data-palette="floresta"] { --paper: #EAEFE6; --sheet: #FFFFFF; --sheet-2: #F4F7F1; --line: #D0D8C8; --line-2: #E0E6D9; --nav-hover: #F0F4EC; --nav-active: #E5ECDF; --pen: #2E6A39; --pen-soft: #E0EEDF; --marker: #E9B949; --hl: rgba(233, 185, 73, .55); --bind: #1B2A1F; --strip: #1B2A1F; --strip-ink: #E7EFE6; --strip-muted: #98AB99; }
+:root[data-palette="lavanda"] { --paper: #EEECF5; --sheet: #FFFFFF; --sheet-2: #F7F6FB; --line: #D8D3E6; --line-2: #E6E2EF; --nav-hover: #F3F1F8; --nav-active: #E9E5F3; --pen: #6A3FC8; --pen-soft: #ECE5FB; --marker: #F28CC0; --hl: rgba(242, 140, 192, .45); --bind: #221B33; --strip: #221B33; --strip-ink: #EEEAF7; --strip-muted: #A79FBE; }
+:root[data-palette="terracota"] { --paper: #F2EDE4; --sheet: #FFFDF9; --sheet-2: #F9F5EE; --line: #E0D5C6; --line-2: #EBE3D8; --nav-hover: #F6F0E8; --nav-active: #EEE6DA; --pen: #B4502C; --pen-soft: #F8E5DB; --marker: #D97757; --hl: rgba(217, 119, 87, .40); --bind: #2B211C; --strip: #2B211C; --strip-ink: #F3ECE4; --strip-muted: #B3A496; }
+:root[data-palette="grafite"] { --paper: #EBEBEC; --sheet: #FFFFFF; --sheet-2: #F5F5F6; --line: #D3D3D6; --line-2: #E2E2E4; --nav-hover: #F2F2F3; --nav-active: #E7E7E9; --pen: #1D1D1F; --pen-soft: #E6E6E9; --marker: #2EC4B6; --hl: rgba(46, 196, 182, .40); --bind: #111113; --strip: #111113; --strip-ink: #EEEEEE; --strip-muted: #9A9A9E; }
+/* 1.51.0 (pedido do Lucas, do vídeo de um painel em preto e branco): as cores foram medidas no vídeo. É a única paleta que também põe
+   as categorias em cinza; erro (--danger) e certo (--ok) continuam com cor. O resto do que era colorido está no fim do fluido.css. */
+:root[data-palette="pb"] { --claude: var(--ink); --paper: #E3E6DE; --sheet: #F3F5F2; --sheet-2: #EBEEE8; --ink: #0B0E0D; --ink-2: #3B403E; --muted: #5C615F; --line: #CBCFC7; --line-2: #D8DCD3; --nav-hover: #EAEDE7; --nav-active: #DDE1D9; --pen: #0B0E0D; --pen-soft: #D8DCD5; --marker: #9A9E9C; --hl: rgba(11, 14, 13, .16); --domingo: #5C615F; --bind: #0B0E0D; --strip: #0B0E0D; --strip-ink: #F3F5F2; --strip-muted: #9A9E9C;
+  --cat-pessoal: #0B0E0D; --cat-faculdade: #565B59; --cat-provas: #232726; --cat-tcc: #707573; --cat-estagio: #3A3F3D; --cat-saude: #646967; --cat-financas: #484D4B; --cat-casa: #171B1A; --cat-lazer: #7A7F7D; }
+@media (prefers-color-scheme: dark) {
+  :root[data-palette="oceano"] { --paper: #091316; --sheet: #0F1D21; --sheet-2: #132428; --line: #22373D; --line-2: #1A2C31; --nav-hover: #16292E; --nav-active: #1D3339; --pen: #5CC6E0; --pen-soft: #11333C; --marker: #FF9A70; --hl: rgba(255, 154, 112, .30); --bind: #22373D; --strip: #0E2A33; --strip-ink: #E4F1F4; --strip-muted: #8FB0B9; }
+  :root[data-palette="floresta"] { --paper: #0C110D; --sheet: #141B15; --sheet-2: #19221A; --line: #29352A; --line-2: #202A21; --nav-hover: #1B251C; --nav-active: #222F23; --pen: #7FCB8A; --pen-soft: #173020; --marker: #E3B54A; --hl: rgba(227, 181, 74, .30); --bind: #29352A; --strip: #1B2A1F; --strip-ink: #E7EFE6; --strip-muted: #98AB99; }
+  :root[data-palette="lavanda"] { --paper: #100E16; --sheet: #18151E; --sheet-2: #1E1A26; --line: #302A3C; --line-2: #262130; --nav-hover: #201C29; --nav-active: #292433; --pen: #B59BFF; --pen-soft: #292045; --marker: #F59BCB; --hl: rgba(245, 155, 203, .30); --bind: #302A3C; --strip: #221B33; --strip-ink: #EEEAF7; --strip-muted: #A79FBE; }
+  :root[data-palette="terracota"] { --paper: #14100D; --sheet: #1D1814; --sheet-2: #231D18; --line: #393029; --line-2: #2D251F; --nav-hover: #251E19; --nav-active: #2E2620; --pen: #F0A07F; --pen-soft: #3A2419; --marker: #E08A6A; --hl: rgba(224, 138, 106, .32); --bind: #393029; --strip: #2B211C; --strip-ink: #F3ECE4; --strip-muted: #B3A496; }
+  :root[data-palette="grafite"] { --paper: #0A0A0B; --sheet: #141415; --sheet-2: #1A1A1C; --line: #2C2C2F; --line-2: #222225; --nav-hover: #1C1C1E; --nav-active: #252528; --pen: #F2F2F2; --pen-soft: #2A2A2E; --marker: #3DD6C8; --hl: rgba(61, 214, 200, .28); --bind: #2C2C2F; --strip: #111113; --strip-ink: #EEEEEE; --strip-muted: #9A9A9E; }
+  :root[data-palette="pb"] { --paper: #0B0E0D; --sheet: #131615; --sheet-2: #191C1B; --ink: #E8EBEA; --ink-2: #BABEBC; --muted: #8C908E; --line: #2A2E2C; --line-2: #212423; --nav-hover: #1C201E; --nav-active: #242625; --pen: #E8EBEA; --pen-soft: #262A28; --marker: #9A9E9C; --hl: rgba(232, 235, 234, .22); --domingo: #8C908E; --bind: #2A2E2C; --strip: #131615; --strip-ink: #E8EBEA; --strip-muted: #9A9E9C;
+    --cat-pessoal: #E8EBEA; --cat-faculdade: #A2A6A4; --cat-provas: #D2D5D4; --cat-tcc: #8A8E8C; --cat-estagio: #BDC1BF; --cat-saude: #959997; --cat-financas: #AFB3B1; --cat-casa: #DCDFDE; --cat-lazer: #7F8381; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur: 0ms; }
+}
+
+/* Base ---------------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+body {
+  font: 400 14px/1.45 var(--font-text);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--muted); }
+
+/* Tipografia ---------------------------------------------------------------------------- */
+.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; letter-spacing: .02em; line-height: 1; }
+.num { font-family: var(--font-display); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+.mono { font-family: var(--font-mono); }
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.is-domingo { color: var(--domingo); }
+.hl { background: linear-gradient(transparent 18%, var(--hl) 18%, var(--hl) 88%, transparent 88%); padding: 0 .2em; margin: 0 -.2em; }
+
+/* Componentes --------------------------------------------------------------------------- */
+.card {
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+.card-title { font: 700 13px/1.2 var(--font-text); color: var(--ink-2); margin: 0 0 10px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 32px; padding: 0 12px;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--sheet); color: var(--pen);
+  font-weight: 600; font-size: 13px; cursor: pointer;
+  transition: background var(--dur) ease, border-color var(--dur) ease;
+}
+.btn:hover { background: var(--pen-soft); border-color: var(--pen); }
+.btn-primary { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.btn-primary:hover { background: var(--pen); filter: brightness(1.08); }
+.btn-danger { color: var(--danger); }
+.btn-danger:hover { background: transparent; border-color: var(--danger); }
+.btn-danger.btn-primary { background: var(--danger); border-color: var(--danger); color: var(--sheet); }
+.btn-ghost { border-color: transparent; background: transparent; }
+.icon-btn {
+  display: inline-grid; place-items: center; width: 32px; height: 32px;
+  border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--ink-2); cursor: pointer;
+}
+.icon-btn:hover { background: var(--pen-soft); color: var(--pen); }
+.icon-btn svg, .btn svg { width: 18px; height: 18px; }
+
+.field { display: grid; gap: 6px; }
+.field > span { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.input {
+  height: 34px; padding: 0 10px; width: 100%;
+  border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--sheet); color: var(--ink); user-select: text;
+}
+.input:focus { outline: none; border-color: var(--pen); box-shadow: 0 0 0 3px var(--pen-soft); }
+.input[readonly] { background: var(--sheet-2); color: var(--ink-2); }
+
+.switch { position: relative; display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track {
+  width: 36px; height: 20px; border-radius: 20px; background: var(--line);
+  position: relative; transition: background var(--dur) ease; flex: none;
+}
+.switch .track::after {
+  content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--sheet); box-shadow: 0 1px 2px rgba(0, 0, 0, .3); transition: transform var(--dur) var(--ease);
+}
+.switch input:checked + .track { background: var(--pen); }
+.switch input:checked + .track::after { transform: translateX(16px); }
+.switch input:focus-visible + .track { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* Seletor segmentado (ex.: Alta | Média | Baixa) */
+.field > .seg { justify-self: start; }
+.seg { display: inline-flex; padding: 2px; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--sheet-2); }
+.seg-btn {
+  height: 28px; padding: 0 12px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--ink-2); font-weight: 600; font-size: 13px; cursor: pointer;
+}
+.seg-btn:hover { color: var(--ink); }
+.seg-btn.is-on { background: var(--sheet); color: var(--pen); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+
+select.input { padding-right: 6px; }
+input[type="date"].input, input[type="time"].input { font-family: var(--font-mono); font-size: 13px; }
+input[type="date"]::-webkit-calendar-picker-indicator, input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: .6; }
+textarea.input { height: auto; padding: 8px 10px; resize: vertical; }
+
+/* Editor de evento (lib/evento-editor.js), usado pela Agenda e pela Rotina */
+.ev-editor { display: grid; gap: 12px; }
+.ev-editor h1 { margin: 0; font-size: 26px; }
+.ev-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: end; }
+.ev-switch-cell { align-self: end; padding-bottom: 7px; }
+.ev-where { margin: -4px 0 0; }
+.ev-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 4px; }
+.ev-foot-left, .ev-foot-right { display: flex; gap: 8px; }
+
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px;
+  border-radius: 11px; font-size: 12px; font-weight: 600;
+  background: var(--sheet-2); color: var(--ink-2); border: 1px solid var(--line-2);
+}
+.chip::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--chip-color, var(--muted)); }
+
+.empty {
+  display: grid; place-items: center; text-align: center; gap: 6px;
+  padding: 28px 16px; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: var(--radius);
+}
+.empty strong { color: var(--ink-2); font-weight: 600; }

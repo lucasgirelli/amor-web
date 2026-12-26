@@ -1,0 +1,95 @@
+/* Aba Quarto: palco 3D (lib/quarto-cena.js) com os controles em vidro por cima, no padrão do fluido.css. module.js põe a classe
+   .qt-aba na seção. O palco tem a mesma altura no Normal e no Reformado (na troca, um desenho some em cima do outro, alinhados) e
+   deixa à vista o começo da lista "O que muda". */
+.qt-aba .qt-stage {
+  position: relative; height: max(400px, calc(100vh - 215px)); border-radius: var(--radius); overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, color-mix(in srgb, var(--pen) 6%, transparent), transparent 60%),
+    linear-gradient(180deg, var(--sheet) 0%, var(--sheet-2) 100%);
+  border: 1px solid var(--line-2);
+}
+.qt-aba .qt-host { position: absolute; inset: 0; }
+.qt-aba .qt-canvas { display: block; touch-action: none; cursor: grab; outline: none; transition: opacity var(--dur-slow) ease; }
+.qt-aba .qt-canvas.is-abrindo { opacity: 0; }
+.qt-aba .qt-espera {
+  position: absolute; inset: 0; margin: 0; display: grid; place-items: center; pointer-events: none;
+  font: 500 13px var(--font-text); color: var(--muted); opacity: 0; transition: opacity var(--dur-mid) ease;
+}
+.qt-aba .qt-espera.is-on { opacity: 1; }
+.qt-aba .qt-canvas:active { cursor: grabbing; }
+/* troca suave (luz, Normal e Reformado, nota mudou): o desenho de antes some por cima do novo */
+.qt-aba .qt-fade { position: absolute; left: 0; top: 0; pointer-events: none; transition: opacity var(--dur-slow) ease; }
+.qt-aba .qt-fade.is-out { opacity: 0; }
+
+/* Vista e luz, no alto */
+.qt-aba .qt-top {
+  position: absolute; top: 10px; left: 10px; right: 10px; z-index: 2;
+  display: flex; justify-content: space-between; gap: 8px; pointer-events: none;
+}
+.qt-aba .qt-seg {
+  pointer-events: auto; background: var(--glass); border-color: var(--glass-line);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: var(--lift), inset 0 1px 0 var(--glass-hi);
+}
+.qt-aba .qt-seg .seg-btn { transition: background var(--dur-mid) var(--ease-out), color var(--dur-fast) ease, box-shadow var(--dur-mid) ease; }
+
+/* Cartão do móvel clicado: sobe e aparece; some esmaecendo */
+.qt-aba .qt-card {
+  position: absolute; left: 10px; bottom: 10px; z-index: 2; max-width: min(300px, calc(100% - 20px));
+  display: grid; gap: 3px; padding: 10px 12px 8px;
+  border-radius: var(--radius-sm); background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: var(--lift), inset 0 1px 0 var(--glass-hi);
+}
+.qt-aba .qt-card.is-in { animation: fx-pop-in 360ms var(--ease-out) both; }
+.qt-aba .qt-card.is-leaving { opacity: 0; transform: translateY(8px) scale(.97); transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease-press); }
+.qt-aba .qt-card-title { font: 600 13.5px var(--font-text); color: var(--ink); }
+.qt-aba .qt-card-dim { font: 500 12.5px var(--font-text); color: var(--ink-2); }
+.qt-aba .qt-card-src { font: 400 11.5px var(--font-text); color: var(--muted); }
+.qt-aba .qt-card-src.is-medida { color: var(--ok); }
+.qt-aba .qt-card-src.is-reforma { color: var(--pen); }
+.qt-aba .qt-card-open { justify-self: start; height: 26px; padding: 0 8px; margin: 4px 0 0 -8px; font-size: 12px; }
+
+.qt-aba .qt-hint {
+  position: absolute; right: 10px; bottom: 10px; z-index: 1; margin: 0; pointer-events: none;
+  padding: 4px 9px; border-radius: 999px; background: var(--glass); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 400 11.5px var(--font-text); color: var(--ink-2);
+}
+.qt-aba .qt-msg {
+  position: absolute; inset: 0; z-index: 3; margin: 0; padding: 24px;
+  display: grid; place-items: center; text-align: center; color: var(--ink-2); font-size: 13px;
+  background: color-mix(in srgb, var(--sheet) 70%, transparent);
+}
+.qt-aba .qt-msg[hidden], .qt-aba .qt-card[hidden], .qt-aba .qt-avisos[hidden], .qt-aba .qt-seg[hidden] { display: none; }
+.qt-aba .qt-avisos { margin: 8px 2px 0; font-size: 12px; color: var(--muted); }
+
+/* Painel estreito: a dica sai para não cobrir o cartão */
+@media (max-width: 620px) { .qt-aba .qt-hint { display: none; } }
+
+/* "O que muda": entra e sai com o Reformado */
+.qt-aba .qt-mudancas {
+  margin-top: 12px; padding: 10px 14px 12px; border-radius: var(--radius);
+  background: var(--glass); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-hi);
+  transition: opacity var(--dur-mid) ease, transform var(--dur-slow) var(--ease-out);
+}
+.qt-aba .qt-mudancas.is-fora { opacity: 0; transform: translateY(12px); }
+.qt-aba .qt-mud-topo { display: flex; align-items: center; gap: 8px; }
+.qt-aba .qt-mud-titulo { margin: 0; font: 600 14px/1.2 var(--font-text); color: var(--ink); }
+.qt-aba .qt-mud-conta { font: 600 12px var(--font-text); color: var(--muted); }
+.qt-aba .qt-mud-abrir { margin-left: auto; height: 26px; padding: 0 8px; font-size: 12px; }
+.qt-aba .qt-mud-lista { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 2px; }
+.qt-aba .qt-mud {
+  display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: baseline; gap: 10px;
+  padding: 5px 0; border-top: 1px solid var(--line-2); animation: fx-rise 420ms var(--ease-out) both;
+}
+.qt-aba .qt-mud:first-child { border-top: 0; }
+.qt-aba .qt-mud.is-vazia { display: block; color: var(--muted); font-size: 13px; }
+.qt-aba .qt-mud-tag { font: 600 12px var(--font-text); color: var(--ink-2); }
+.qt-aba .qt-mud.is-sai .qt-mud-tag { color: var(--danger); }
+.qt-aba .qt-mud.is-entra .qt-mud-tag { color: var(--ok); }
+.qt-aba .qt-mud.is-muda .qt-mud-tag, .qt-aba .qt-mud.is-acabamento .qt-mud-tag { color: var(--pen); }
+.qt-aba .qt-mud-corpo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 10px; min-width: 0; }
+.qt-aba .qt-mud-nome { font: 500 13px var(--font-text); color: var(--ink); }
+.qt-aba .qt-mud-cor { display: inline-block; width: 12px; height: 12px; margin-left: 6px; border-radius: 4px; vertical-align: -1px; border: 1px solid var(--glass-line); }
+.qt-aba .qt-mud-texto { font: 400 12.5px var(--font-text); color: var(--muted); }

@@ -1,0 +1,243 @@
+/* Fluido (1.24.0, pedido do Lucas: "deixar o projeto todo fluido", no estilo de um vídeo do Instagram):
+   vidro escuro com brilho da cor da paleta (--pen) e movimento em tudo o que o Lucas toca.
+   Carregado pelo shell DEPOIS dos estilos das abas (vence a cascata sem !important).
+   Nada anima parado; com "menos movimento" no Windows, tudo fica sem animação (fim do arquivo). */
+
+:root {
+  --ease-out: cubic-bezier(.16, 1, .3, 1);   /* assenta devagar, tipo mola */
+  --ease-press: cubic-bezier(.3, 0, .2, 1);
+  --dur-fast: 140ms; --dur-mid: 260ms; --dur-slow: 420ms;
+  --glow: color-mix(in srgb, var(--pen) 26%, transparent);
+  --glow-soft: color-mix(in srgb, var(--pen) 12%, transparent);
+  --glass: color-mix(in srgb, var(--sheet) 82%, transparent);
+  --glass-2: color-mix(in srgb, var(--sheet-2) 70%, transparent);
+  --glass-line: color-mix(in srgb, var(--ink) 9%, transparent);
+  --glass-hi: rgba(255, 255, 255, .55);       /* brilho da borda de cima */
+  --lift: 0 10px 28px -14px rgba(17, 20, 24, .35), 0 2px 6px -2px rgba(17, 20, 24, .10);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --glow: color-mix(in srgb, var(--pen) 38%, transparent);
+    --glow-soft: color-mix(in srgb, var(--pen) 16%, transparent);
+    --glass: color-mix(in srgb, var(--sheet) 62%, transparent);
+    --glass-2: color-mix(in srgb, var(--sheet-2) 55%, transparent);
+    --glass-line: color-mix(in srgb, #FFFFFF 8%, transparent);
+    --glass-hi: rgba(255, 255, 255, .07);
+    --lift: 0 16px 40px -16px rgba(0, 0, 0, .75), 0 0 0 1px color-mix(in srgb, var(--pen) 22%, transparent), 0 0 32px -10px var(--glow);
+  }
+}
+
+/* Fundo: luz da paleta atrás do vidro ------------------------------------------------------------ */
+.panel {
+  background:
+    radial-gradient(900px 520px at 88% -8%, var(--glow-soft), transparent 62%),
+    radial-gradient(700px 480px at 8% 108%, color-mix(in srgb, var(--marker) 7%, transparent), transparent 60%),
+    radial-gradient(520px 360px at 45% 55%, color-mix(in srgb, var(--pen) 5%, transparent), transparent 70%),
+    var(--paper);
+  border-color: var(--glass-line);
+}
+.sidebar { background: var(--glass); border-right-color: var(--glass-line); }
+body.is-full .winbar { background: var(--glass); border-bottom-color: var(--glass-line); }
+
+/* Abrir o painel a partir da pílula: sobe, cresce e assenta */
+.panel { transform: translateY(-14px) scale(.965); transition: opacity var(--dur-mid) ease, transform var(--dur-slow) var(--ease-out), visibility 0s linear var(--dur-mid); }
+body.is-up .panel { transform: translateY(14px) scale(.965); }
+body.is-open .panel { transition: opacity var(--dur-mid) ease, transform var(--dur-slow) var(--ease-out), visibility 0s; }
+
+/* Pílula: brilho leve ao passar o mouse */
+.pill { transition: box-shadow var(--dur-mid) ease, transform var(--dur-mid) var(--ease-out); }
+.pill:hover { box-shadow: 0 8px 22px rgba(0, 0, 0, .32), 0 0 0 1px rgba(255, 255, 255, .06), 0 0 26px -6px var(--glow); }
+.pill:active { transform: scale(.992); }
+
+/* Vidro: cartões, colunas, linhas ---------------------------------------------------------------- */
+.card, .tk-col, .tk-parte, .tk-done, .confirm, .ag2-card, .rt-card, .mem-claude {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
+  transition: transform var(--dur-mid) var(--ease-out), box-shadow var(--dur-mid) ease, border-color var(--dur-mid) ease, background var(--dur-mid) ease;
+}
+.btn, .input, .seg, .id-filter, .tk-filter-chip, .tk-board-tab, .chip { border-color: var(--glass-line); }
+.input, .btn:not(.btn-primary):not(.btn-ghost) { background: var(--glass-2); }
+
+/* Cartões que se clica: sobem e acendem */
+.id-card:hover, .tk-card:hover, .ag2-card:hover, .mem-row:hover, .mem-result:hover, .rt-row:hover,
+.hj-task:hover, .ag-day-row:hover, .pal-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--lift);
+}
+.tk-card, .mem-row, .mem-result, .rt-row, .hj-task, .ag-day-row, .pal-btn, .ag-wk-ev, .ag-chip, .rt-item {
+  transition: transform var(--dur-mid) var(--ease-out), box-shadow var(--dur-mid) ease, background var(--dur-mid) ease, border-color var(--dur-mid) ease, opacity var(--dur-mid) ease;
+}
+.tk-card { background: var(--glass); border-color: var(--glass-line); }
+.ag-wk-ev:hover, .rt-item:hover { box-shadow: 0 6px 18px -8px rgba(0, 0, 0, .45), 0 0 18px -8px var(--glow); }
+.ag-chip:hover { filter: brightness(1.08); }
+
+/* Botões e controles: aperto e brilho ------------------------------------------------------------- */
+.btn, .icon-btn, .tab, .seg-btn, .id-filter, .tk-filter-chip, .tk-board-tab, .winbar-btn, .pill-pin, .pill-buddy, .toast-action {
+  transition: transform var(--dur-fast) var(--ease-press), background var(--dur-mid) ease, color var(--dur-mid) ease, border-color var(--dur-mid) ease, box-shadow var(--dur-mid) ease;
+}
+.btn:active, .icon-btn:active, .seg-btn:active, .id-filter:active, .tk-filter-chip:active, .tk-board-tab:active, .pill-pin:active, .toast-action:active { transform: scale(.95); }
+.tab:active { transform: scale(.98); }
+.btn-primary { box-shadow: 0 6px 18px -8px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .18); }
+.btn-primary:hover { box-shadow: 0 8px 26px -6px var(--glow), inset 0 1px 0 rgba(255, 255, 255, .22); }
+.input { transition: border-color var(--dur-mid) ease, box-shadow var(--dur-mid) ease, background var(--dur-mid) ease; }
+.input:focus { box-shadow: 0 0 0 3px var(--pen-soft), 0 0 22px -8px var(--glow); }
+.id-filter.is-on, .tk-filter-chip.is-on, .tk-board-tab.is-on, .seg-btn.is-on { box-shadow: 0 0 18px -6px var(--glow); }
+.switch input:checked + .track { box-shadow: 0 0 14px -3px var(--glow); }
+
+/* Barra lateral: o destaque desliza até a aba escolhida ------------------------------------------- */
+.tabs { position: relative; }
+.tab-glider {
+  position: absolute; left: 0; top: 0; width: 100%; height: 38px; z-index: 0;
+  border-radius: 10px; pointer-events: none;
+  background: var(--nav-active);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 24px -10px var(--glow);
+  transform: translate(var(--gx, 0px), var(--gy, 0px));
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-mid) ease, height var(--dur-mid) var(--ease-out), width var(--dur-slow) var(--ease-out);
+}
+.tab-glider::before {
+  content: ''; position: absolute; left: 0; top: 9px; bottom: 9px; width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--marker); box-shadow: 0 0 12px var(--marker);
+}
+.tab-glider.is-off { opacity: 0; }
+.tab-glider.no-anim { transition: none; }
+.tabs .tab { z-index: 1; }
+.tabs .tab[aria-selected="true"] { background: transparent; }
+.tabs .tab[aria-selected="true"]::before { display: none; }
+.tab .tab-icon { transition: transform var(--dur-mid) var(--ease-out); }
+.tab:hover .tab-icon { transform: translateX(2px) scale(1.06); }
+.tab[aria-selected="true"] .tab-icon { color: var(--pen); filter: drop-shadow(0 0 6px var(--glow)); }
+
+/* Esconder e mostrar uma aba (1.32.0): ela encolhe e esmaece, e as de baixo deslizam para o lugar dela; ligar de novo faz
+   o inverso. O estado escondido (.is-oculta) fica no shell.css, que já está carregado quando a coluna nasce. */
+.tabs .tab {
+  overflow: clip;
+  transition: transform var(--dur-fast) var(--ease-press), background var(--dur-mid) ease, color var(--dur-mid) ease, box-shadow var(--dur-mid) ease,
+    height var(--dur-slow) var(--ease-out), width var(--dur-slow) var(--ease-out), margin var(--dur-slow) var(--ease-out), padding var(--dur-slow) var(--ease-out), opacity var(--dur-mid) ease, visibility var(--dur-slow);
+}
+
+/* Entrada de aba: o conteúdo sobe e aparece; cartões um depois do outro (lib/fluido.js enter) ------- */
+.module.fx-enter { animation: fx-module-in var(--dur-slow) var(--ease-out) both; }
+.fx-enter .fx-rise { animation: fx-rise 520ms var(--ease-out) both; animation-delay: calc(var(--fx-i, 0) * 38ms + 40ms); }
+@keyframes fx-module-in { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fx-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+/* Barras de progresso enchem ao entrar */
+.fx-enter .id-bar > span, .fx-enter .cr-bar-fill, .fx-enter .mp-ring-fill {
+  animation: fx-grow 900ms var(--ease-out) both; animation-delay: 180ms; transform-origin: left center;
+}
+@keyframes fx-grow { from { transform: scaleX(0); } }
+.fx-enter .cc-meter-fill { animation: fx-anel 900ms var(--ease-out) both; animation-delay: 180ms; }
+@keyframes fx-anel { from { stroke-dasharray: 0 100; } }
+.id-bar > span, .cr-bar-fill { transition: width var(--dur-slow) var(--ease-out); }
+.id-bar > span { box-shadow: 0 0 12px -2px var(--glow); }
+
+/* Conclusão: o círculo enche, o título é riscado e o cartão sai (lib/fluido.js completeThen) -------- */
+.fx-done { animation: fx-done-out 360ms var(--ease-press) both; animation-delay: 140ms; pointer-events: none; }
+.fx-done :is(.tk-title, .hj-task-title) {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 100% 1.5px;
+  animation: fx-strike 220ms var(--ease-out) both; opacity: .6;
+}
+.fx-done :is(.tk-check, .hj-check) { background: var(--ok); border-color: var(--ok); box-shadow: 0 0 14px -2px var(--ok); animation: fx-pop 260ms var(--ease-out) both; }
+.fx-done :is(.tk-check, .hj-check)::after { opacity: 1 !important; border-color: #fff !important; }
+@keyframes fx-strike { from { background-size: 0 1.5px; } }
+@keyframes fx-pop { 0% { transform: scale(.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes fx-done-out { to { opacity: 0; transform: translateX(10px) scale(.97); } }
+
+/* Arrastar: o cartão vira fantasma de vidro, a coluna de destino acende ------------------------------ */
+.tk-card.is-dragging { opacity: .35; transform: scale(.97); filter: saturate(.6); }
+.tk-col.is-over, .tk-parte.is-over, .tk-done.is-over { border-color: var(--pen); box-shadow: inset 0 1px 0 var(--glass-hi), 0 0 0 1px var(--pen), 0 0 34px -12px var(--glow); background: color-mix(in srgb, var(--pen) 6%, var(--glass)); }
+.tk-drop { animation: fx-drop-in 200ms var(--ease-out) both; box-shadow: 0 0 12px var(--glow); }
+@keyframes fx-drop-in { from { transform: scaleX(.4); opacity: 0; } }
+.ag-cell.is-drop { box-shadow: inset 0 0 0 2px var(--pen), inset 0 0 28px -10px var(--glow); }
+
+/* Semana da Agenda: o compromisso segue o mouse solto e um fantasma mostra onde ele vai cair */
+.ag-wk-ev.is-dragging {
+  z-index: 6; cursor: grabbing; opacity: .92;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 18px 38px -12px rgba(0, 0, 0, .55), 0 0 0 1px var(--pen), 0 0 30px -6px var(--glow);
+  transition: box-shadow var(--dur-mid) ease, opacity var(--dur-mid) ease;
+}
+.ag-wk-ev.is-settling { transition: transform 280ms var(--ease-out), box-shadow var(--dur-mid) ease; }
+.ag-wk-ghost {
+  position: absolute; left: 3px; right: 3px; z-index: 2; pointer-events: none;
+  border: 1.5px dashed var(--pen); border-radius: 6px;
+  background: color-mix(in srgb, var(--pen) 12%, transparent);
+  box-shadow: 0 0 20px -6px var(--glow);
+  transition: top 160ms var(--ease-out), height 160ms var(--ease-out);
+  animation: fx-ghost-in 180ms var(--ease-out) both;
+}
+@keyframes fx-ghost-in { from { opacity: 0; transform: scale(.96); } }
+.ag-now { box-shadow: 0 0 10px var(--domingo); }
+
+/* Avisos e confirmação ----------------------------------------------------------------------------- */
+.toast { animation: fx-toast-in 420ms var(--ease-out) both; backdrop-filter: blur(10px); }
+.toast.is-leaving { opacity: 0; transform: translateY(8px) scale(.97); transition: opacity var(--dur-mid) ease, transform var(--dur-mid) var(--ease-press); }
+@keyframes fx-toast-in { from { opacity: 0; transform: translateY(16px) scale(.94); } }
+.confirm-layer { backdrop-filter: blur(6px); animation: fade-in var(--dur-mid) ease; }
+.confirm { animation: fx-pop-in 360ms var(--ease-out) both; box-shadow: var(--shadow), 0 0 50px -18px var(--glow), inset 0 1px 0 var(--glass-hi); }
+@keyframes fx-pop-in { from { opacity: 0; transform: translateY(10px) scale(.95); } }
+
+/* Chat do Claude: cada mensagem nova sobe e aparece ----------------------------------------------- */
+.fx-new { animation: fx-msg-in 380ms var(--ease-out) both; }
+.cc-stream:not([hidden]) { animation: fx-msg-in 300ms var(--ease-out) both; }
+@keyframes fx-msg-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* Rolagem suave nos atalhos (teclado, âncoras) */
+.panel-body { scroll-behavior: smooth; }
+
+/* Recolher abas (1.27.1, pedido do Lucas: "mais suave, igual ao resto"): a coluna fecha com a mola do projeto,
+   o conteúdo dela esmaece deslizando para a esquerda e a alça entra depois, vinda da borda. Abrir faz o inverso. */
+body.is-open .panel {
+  transition: opacity var(--dur) ease, transform var(--dur) var(--ease), visibility 0s, grid-template-columns var(--dur-slow) var(--ease-out);
+}
+.sidebar { transition: border-color var(--dur-mid) ease, visibility 0s; }
+body.is-side-off .sidebar { transition: border-color var(--dur-mid) ease, visibility 0s linear var(--dur-slow); }
+.sidebar > * { transition: opacity var(--dur-mid) ease var(--dur-fast), transform var(--dur-slow) var(--ease-out) 60ms; }
+body.is-side-off .sidebar > * { opacity: 0; transform: translateX(-28px); transition: opacity var(--dur-fast) ease, transform var(--dur-slow) var(--ease-out); }
+.side-open {
+  background: var(--glass); border-color: var(--glass-line); box-shadow: var(--lift);
+  backdrop-filter: blur(14px) saturate(1.2);
+  transform: translateX(-110%);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-mid) var(--ease-out), visibility 0s linear var(--dur-mid),
+    width var(--dur-mid) var(--ease-out), color var(--dur-mid) ease, box-shadow var(--dur-mid) ease;
+}
+body.is-side-off .side-open {
+  transform: none;
+  transition: opacity var(--dur-mid) ease 220ms, transform var(--dur-slow) var(--ease-out) 220ms, visibility 0s,
+    width var(--dur-mid) var(--ease-out), color var(--dur-mid) ease, box-shadow var(--dur-mid) ease;
+}
+.side-open:hover, .side-open:focus-visible { box-shadow: var(--lift), 0 0 22px -4px var(--glow); }
+.side-open svg { transition: transform var(--dur-mid) var(--ease-out); }
+.side-open:hover svg { transform: translateX(2px); }
+#btn-side .tab-icon svg { transition: transform var(--dur-mid) var(--ease-out); }
+#btn-side:hover .tab-icon svg { transform: translateX(-2px); }
+
+/* Trocar tema ou cor (1.51.0): a tela nova abre em círculo por cima da antiga (lib/fluido.js revelar). */
+::view-transition { pointer-events: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* Preto e branco (1.51.0): o que tinha cor fixa. A aba escolhida fica cheia, como no vídeo. */
+:root[data-palette="pb"] .panel { background: var(--paper); }
+:root[data-palette="pb"] .tab-glider { background: var(--ink); }
+:root[data-palette="pb"] .tab-glider::before, :root[data-palette="pb"] .sidebar-foot .tab[aria-selected="true"]::before { display: none; }
+:root[data-palette="pb"] .sidebar-foot .tab:is([aria-selected="true"], [aria-pressed="true"]) { background: var(--ink); }
+:root[data-palette="pb"] .tab:is([aria-selected="true"], [aria-pressed="true"]),
+:root[data-palette="pb"] .tab[aria-selected="true"] .tab-icon { color: var(--paper); }
+:root[data-palette="pb"] .tab[data-badge]::after { background: var(--marker); color: #0B0E0D; }
+:root[data-palette="pb"] .pill-buddy { --buddy: #E8EBEA; }
+:root[data-palette="pb"] [fill="#D97757"] { fill: var(--ink); }
+:root[data-palette="pb"] [fill="#1C2027"] { fill: var(--paper); }
+:root[data-palette="pb"] :is(.module-claude, .cc-pane, .module-agentes, [data-ia], [data-quem], [data-tom], .cc-para-btn[data-para]) { --gem: var(--ink-2); --cla: var(--ink); --gem-botao: var(--ink); --gem-botao-2: var(--ink-2); }
+:root[data-palette="pb"] :is(.cc-send, .cc-atualizar:enabled), :root[data-palette="pb"] :is(.cc-send, .cc-atualizar:enabled):hover { background: var(--ink); color: var(--paper); }
+:root[data-palette="pb"] :is(.ag-week-head span, .ag-wk-day, .rt-day).is-red { color: var(--strip-muted); }
+:root[data-palette="pb"] .ag-wk-day.is-selected { box-shadow: inset 0 -3px 0 var(--strip-muted); }
+:root[data-palette="pb"] .cc-meter[data-tone="ok"] .cc-meter-fill { stroke: var(--ink); }
+:root[data-palette="pb"] .cc-meter[data-tone="warm"] .cc-meter-fill { stroke: #C98A1B; }
+
+/* Menos movimento no Windows: nada se mexe ------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+  .panel-body { scroll-behavior: auto; }
+  .id-card:hover, .tk-card:hover, .ag2-card:hover, .mem-row:hover, .mem-result:hover, .rt-row:hover,
+  .hj-task:hover, .ag-day-row:hover, .pal-btn:hover { transform: none; }
+}

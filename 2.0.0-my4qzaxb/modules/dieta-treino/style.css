@@ -1,0 +1,143 @@
+/* Aba Dieta e treino (1.27.0). Só tokens do tema; a tela se ajusta à largura pelo container. */
+.module-dieta-treino { container: dt / inline-size; display: grid; gap: 12px; align-content: start; }
+
+.dt-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.dt-head h1 { margin: 0 0 2px; font-size: 30px; }
+
+.dt-card { display: grid; gap: 10px; align-content: start; }
+.dt-card .card-title { margin: 0; }
+.dt-card.is-today { border-color: var(--pen); box-shadow: inset 3px 0 0 var(--marker); }
+.dt-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dt-actions:empty { display: none; }
+.dt-foot { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; padding-top: 2px; }
+
+/* Hoje: treino e comida lado a lado quando cabe */
+.dt-today { display: grid; gap: 12px; align-items: start; }
+@container dt (min-width: 760px) { .dt-today { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dt-descanso { margin: 0; }
+
+/* Dia de treino */
+.dt-dia-head { display: flex; align-items: center; gap: 10px; }
+.dt-letra {
+  display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 10px;
+  background: var(--bind); color: var(--marker); font-size: 22px;
+}
+.dt-dia-head > div { display: grid; gap: 2px; min-width: 0; }
+.dt-dia-nome { font-size: 15px; }
+.dt-ex { margin: 0; padding: 0; list-style: none; display: grid; gap: 1px; counter-reset: ex; }
+.dt-ex li {
+  counter-increment: ex; display: grid; grid-template-columns: 22px minmax(0, 1fr); column-gap: 6px;
+  padding: 6px 4px; border-top: 1px solid var(--line-2);
+}
+.dt-ex li:first-child { border-top: 0; }
+.dt-ex li::before { content: counter(ex); grid-row: span 2; color: var(--muted); font: 600 12px/1.5 var(--font-mono); text-align: right; }
+.dt-ex-nome { font-weight: 600; font-size: 13.5px; }
+.dt-ex-det { grid-column: 2; font-size: 12.5px; color: var(--ink-2); }
+.dt-novo {
+  margin-left: 6px; padding: 1px 6px; border-radius: 6px; vertical-align: 1px;
+  background: var(--pen-soft); color: var(--pen); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+
+/* Refeições em linha do tempo */
+.dt-meals { margin: 0; padding: 0; list-style: none; display: grid; }
+.dt-meal {
+  position: relative; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; align-items: baseline;
+  padding: 8px 6px 8px 0; border-top: 1px solid var(--line-2);
+}
+.dt-meal:first-child { border-top: 0; }
+.dt-meal-hora { font-size: 12.5px; color: var(--ink-2); text-align: right; }
+.dt-meal-main { display: grid; gap: 2px; min-width: 0; }
+.dt-meal-nome { font-weight: 600; font-size: 13.5px; }
+.dt-meal-oque { font-size: 12.5px; color: var(--ink-2); }
+.dt-meal-hoje { font-size: 12.5px; font-weight: 600; color: var(--pen); }
+.dt-meal-kcal { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dt-meal-tag {
+  margin-left: 6px; padding: 1px 7px; border-radius: 6px; vertical-align: 1px;
+  background: var(--hl); color: var(--ink); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+}
+.dt-meal.is-now, .dt-meal.is-next { background: var(--nav-hover); border-radius: 8px; }
+.dt-meal.is-now::before { content: ''; position: absolute; left: -2px; top: 8px; bottom: 8px; width: 4px; border-radius: 4px; background: var(--marker); }
+.dt-meal.is-past { opacity: .55; }
+.dt-meal.is-skip .dt-meal-txt, .dt-meal.is-skip .dt-meal-oque, .dt-meal.is-skip .dt-meal-kcal { text-decoration: line-through; }
+.dt-meal-tag.is-sit { background: var(--sheet-2); color: var(--ink-2); }
+.dt-ajuste { margin: -4px 0 0; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dt-ajuste strong { color: var(--pen); }
+
+/* Chat da dieta (1.36.0): vidro, sombra e entrada das mensagens vêm do fluido.css (.card, .btn, .fx-new) */
+.dt-chat-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; overscroll-behavior: contain; }
+/* Lado a lado: o chat fica da altura da dieta, com o campo embaixo; a conversa rola dentro dele */
+@container dt (min-width: 760px) {
+  .dt-chat { align-self: stretch; display: flex; flex-direction: column; }
+  .dt-chat-list { flex: 1 1 0; min-height: 200px; max-height: none; }
+}
+.dt-msg { max-width: 88%; font-size: 13.5px; line-height: 1.5; overflow-wrap: anywhere; user-select: text; }
+.dt-msg.is-lucas { align-self: flex-end; padding: 7px 12px; border-radius: 14px 14px 4px 14px; background: var(--pen-soft); white-space: pre-wrap; }
+.dt-msg.is-claude { align-self: flex-start; }
+.dt-msg.is-amor { align-self: center; color: var(--muted); font-size: 12px; }
+.dt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.dt-chat-vazio { margin: 0; font-size: 13.5px; }
+.dt-chat-ideias { display: flex; flex-wrap: wrap; gap: 6px; }
+.dt-chat-ideia { height: auto; min-height: 30px; padding: 5px 11px; font-size: 12.5px; text-align: left; }
+.dt-chat-espera { display: flex; align-items: center; gap: 8px; }
+.dt-chat-erro { margin: 0; color: var(--danger); }
+.dt-chat-box {
+  display: flex; align-items: flex-end; gap: 8px; padding: 6px 6px 6px 12px;
+  border: 1px solid var(--glass-line); border-radius: 14px; background: var(--glass-2);
+  transition: border-color var(--dur-mid) ease, box-shadow var(--dur-mid) ease;
+}
+.dt-chat-box:focus-within { border-color: var(--pen); box-shadow: 0 0 0 3px var(--pen-soft), 0 0 22px -8px var(--glow); }
+.dt-chat-input {
+  flex: 1; min-width: 0; min-height: 32px; max-height: 130px; padding: 6px 0; resize: none; field-sizing: content;
+  border: 0; outline: none; background: transparent; line-height: 1.45; user-select: text;
+}
+.dt-chat-input::placeholder { color: var(--muted); }
+.dt-chat-send { flex: none; width: 32px; padding: 0; justify-content: center; border-radius: 10px; }
+.dt-chat-send:disabled { opacity: .45; cursor: default; }
+.dt-dots { display: inline-flex; gap: 3px; }
+.dt-dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--pen); animation: dt-dot 1.2s ease-in-out infinite; }
+.dt-dots i:nth-child(2) { animation-delay: .15s; }
+.dt-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes dt-dot { 0%, 60%, 100% { transform: none; opacity: .45; } 30% { transform: translateY(-3px); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .dt-dots i { animation: none !important; } }
+
+/* Meta em números */
+.dt-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+.dt-tile { display: grid; gap: 3px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
+.dt-tile-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.dt-tile-num { font-size: 24px; color: var(--ink); }
+
+/* Semana do treino */
+.dt-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.dt-week-day {
+  display: grid; justify-items: center; gap: 2px; padding: 8px 4px; min-width: 0;
+  border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--sheet); color: var(--ink); cursor: pointer;
+}
+.dt-week-day:hover { border-color: var(--pen); }
+.dt-week-day.is-today { border-color: var(--pen); box-shadow: inset 0 -3px 0 var(--marker); }
+.dt-week-day.is-rest { color: var(--muted); background: var(--sheet-2); }
+.dt-week-wd { font: 700 11px/1 var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.dt-week-l { font-size: 22px; }
+.dt-week-n { max-width: 100%; font-size: 11px; color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-days { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+.dt-days .dt-card { scroll-margin-top: 12px; }
+.dt-fold > summary { cursor: pointer; list-style: revert; }
+
+/* Jantas */
+.dt-jantas { display: grid; }
+.dt-janta { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; padding: 7px 6px; border-top: 1px solid var(--line-2); align-items: baseline; }
+.dt-janta:first-child { border-top: 0; }
+.dt-janta-dia { font: 700 12px/1.4 var(--font-display); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.dt-janta.is-today { background: var(--nav-hover); border-radius: 8px; box-shadow: inset 3px 0 0 var(--marker); }
+
+/* Texto das notas */
+.dt-md { font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.dt-md > :last-child { margin-bottom: 0; }
+.dt-md p { margin: 0 0 .6em; }
+.dt-md ul, .dt-md ol { margin: 0 0 .6em; padding-left: 20px; }
+.dt-md li + li { margin-top: 3px; }
+.dt-md table { border-collapse: collapse; font-size: 13px; margin-bottom: .6em; }
+.dt-md th, .dt-md td { border: 1px solid var(--line); padding: 5px 9px; text-align: left; vertical-align: top; }
+.dt-md th { background: var(--sheet-2); }
+.dt-md code { font-family: var(--font-mono); font-size: 12px; padding: 1px 4px; border-radius: 4px; background: var(--sheet-2); }
+.dt-md a { color: var(--pen); }
+.dt-intro { color: var(--ink-2); }

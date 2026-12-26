@@ -1,0 +1,79 @@
+/* Peças comuns ao widget (index.html) e ao AMOR web (1.49.0; vieram do shell.css): cartões das Configurações e o gráfico de linhas. */
+
+/* Configurações > Janela > Cores (1.19.0) */
+.pal-row { align-items: flex-start; }
+.pal-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 6px; flex: 1; }
+.pal-btn {
+  display: grid; gap: 6px; justify-items: start; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm);
+  background: var(--sheet); color: var(--ink-2); font: 600 12.5px var(--font-text); cursor: pointer; text-align: left;
+}
+.pal-btn:hover { border-color: var(--muted); color: var(--ink); }
+.pal-btn.is-on { border-color: var(--pen); box-shadow: 0 0 0 2px var(--pen-soft); color: var(--ink); }
+.pal-sw { display: flex; }
+.pal-sw i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sheet); margin-right: -5px; box-shadow: 0 0 0 1px var(--line); }
+
+/* Configurações > Abas da lateral (1.32.0): uma chave por aba, na ordem da coluna; desligada fica apagada */
+.set-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 2px 8px; }
+.set-tab { padding: 8px 6px; border-radius: var(--radius-sm); transition: background var(--dur-mid, 260ms) ease; }
+.set-tab:hover { background: var(--glow-soft, var(--sheet-2)); }
+.set-tab svg { width: 18px; height: 18px; }
+.set-tab-name { font-weight: 500; white-space: nowrap; }
+.set-tab .tab-icon, .set-tab-name { transition: color var(--dur-mid, 260ms) ease, opacity var(--dur-mid, 260ms) ease; }
+.set-tab .tab-icon { color: var(--ink-2); }
+.set-tab input:not(:checked) ~ :is(.tab-icon, .set-tab-name) { color: var(--muted); opacity: .7; }
+
+/* Configurações > Novidades da versão (1.29.0): cada novidade com a chave de ligar e desligar */
+.set-news { display: grid; gap: 2px; }
+.set-news-sub { margin: 10px 6px 2px; font: 700 12px/1.3 var(--font-text); color: var(--muted); }
+.set-news-row { display: flex; align-items: flex-start; gap: 12px; padding: 8px 6px; border-radius: var(--radius-sm); transition: background var(--dur-mid, 260ms) ease; }
+.set-news-row .track { margin-top: 2px; }
+.set-news-row:hover { background: var(--glow-soft, var(--sheet-2)); }
+.set-news-row.is-fix:hover { background: none; }
+.set-news-text { display: grid; gap: 2px; min-width: 0; }
+.set-news-text strong { font-size: 13.5px; }
+.set-news-dot { flex: none; width: 36px; display: grid; place-items: center; margin-top: 7px; }
+.set-news-dot::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px -1px var(--ok); }
+
+/* Gráfico de linhas e a legenda dele (lib/graficos.js `linhas`; do Financeiro, 1.41.0, e da aba Robôs, 1.56.0) */
+.fin-chaves { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: 13px; color: var(--ink-2); }
+.fin-chave { display: inline-flex; align-items: center; gap: 7px; }
+.fin-chave::before { content: ''; width: 14px; height: 2px; border-radius: 1px; background: var(--c); }
+.fin-chave.is-tracejada::before { background: repeating-linear-gradient(90deg, var(--c) 0 4px, transparent 4px 6px); }
+.fin-chave.is-bloco::before { width: 10px; height: 10px; border-radius: 3px; }
+.fin-chave.is-texto::before { display: none; }
+.fin-chave strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.fg-linhas { position: relative; height: 220px; padding: 8px 6px 24px 58px; border-radius: 10px; outline: none; }
+.fg-linhas:focus-visible, .fg-coluna:focus-visible { box-shadow: 0 0 0 2px var(--pen); outline: none; }
+.fg-plano { position: relative; height: 100%; }
+.fg-plano svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: fg-abre 900ms var(--ease-out, ease) both; }
+@keyframes fg-abre { from { clip-path: inset(-10px 100% -10px 0); } to { clip-path: inset(-10px -10px -10px 0); } }
+.fg-traco { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.fg-traco.is-tracejada { stroke-dasharray: 5 4; stroke-width: 1.6; }
+.fg-lavado { opacity: .1; }
+.fg-grade { position: absolute; left: 0; right: 0; height: 1px; background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.fg-grade.is-zero { background: color-mix(in srgb, var(--ink) 26%, transparent); }
+.fg-eixo-y { position: absolute; right: 100%; margin-right: 8px; transform: translateY(-50%); font: 500 10.5px var(--font-text); color: var(--muted); font-variant-numeric: tabular-nums; }
+.fg-eixo-x { position: absolute; top: 100%; margin-top: 7px; transform: translateX(-50%); font: 500 10.5px var(--font-text); color: var(--muted); white-space: nowrap; }
+.fg-eixo-x.is-ini { transform: none; }
+.fg-eixo-x.is-fim { transform: translateX(-100%); }
+.fg-ponto { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; box-shadow: 0 0 0 2px var(--sheet); pointer-events: none; animation: fg-fade 300ms ease 700ms both; }
+.fg-ponto[hidden] { display: none; }
+.fg-fio { position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in srgb, var(--ink) 32%, transparent); opacity: 0; transition: opacity var(--dur-fast, 140ms) ease; pointer-events: none; }
+.is-lendo .fg-fio { opacity: 1; }
+.fg-balao {
+  position: absolute; top: 0; z-index: 3; display: grid; gap: 3px; padding: 8px 10px; border-radius: 10px; pointer-events: none; white-space: nowrap;
+  background: var(--sheet); border: 1px solid var(--glass-line, var(--line)); box-shadow: var(--lift, 0 8px 24px -12px rgba(0, 0, 0, .4)); font-size: 12px; color: var(--ink-2);
+  opacity: 0; transform: translateY(4px); transition: opacity var(--dur-fast, 140ms) ease, transform var(--dur-mid, 260ms) var(--ease-out, ease);
+}
+.fg-balao.is-on { opacity: 1; transform: none; }
+.fg-balao-t { font-size: 11px; font-weight: 600; color: var(--muted); }
+.fg-balao-l { display: flex; align-items: center; gap: 7px; }
+.fg-balao-l i { width: 12px; height: 2px; border-radius: 1px; }
+.fg-balao-l b { color: var(--ink); font-variant-numeric: tabular-nums; }
+@keyframes fg-fade { from { opacity: 0; } }
+@container (max-width: 520px) {
+  .fg-linhas { padding-left: 50px; }
+  .fg-eixo-x.is-meio { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .fg-plano svg, .fg-ponto { animation: none; } }
